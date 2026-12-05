@@ -10,7 +10,7 @@ data:
     [ingest]
     dir = "/app/iris-storage"
     listen = "0.0.0.0:80"
-    cors_origin = ["https://iris.a.f4n.dev"]
+    cors_origin = ["https://iris.a.f4n.dev", "http://10.73.10.11:5174"]
 
     [image.sizes.icon]
     width = 64
