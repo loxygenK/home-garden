@@ -18,7 +18,7 @@ spec:
         - env:
             - name: IRIS_ORIGIN
               value: https://api.iris.a.f4n.dev
-          image: ghcr.io/pastel-biota/iris-gardener:v1.1.0
+          image: ghcr.io/pastel-biota/iris-gardener:v1.1.1
           imagePullPolicy: IfNotPresent
           name: iris-gardener
           ports:
