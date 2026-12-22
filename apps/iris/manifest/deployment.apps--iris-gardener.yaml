@@ -1,0 +1,50 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: iris-gardener
+  name: iris-gardener
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: iris-gardener
+  template:
+    metadata:
+      labels:
+        app: iris-gardener
+    spec:
+      containers:
+        - image: ghcr.io/pastel-biota/iris-gardener:v1.0.0
+          imagePullPolicy: IfNotPresent
+          name: iris-gardener
+          ports:
+            - containerPort: 8080
+              protocol: TCP
+      imagePullSecrets:
+        - name: docker-ghcr-creds
+      restartPolicy: Always
+---
+# Static files only: the browser talks to Iris (api.iris.a.f4n.dev) directly, so no egress is needed.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: iris-gardener-receive-http-via-traefik
+  namespace: iris
+spec:
+  podSelector:
+    matchLabels:
+      app: iris-gardener
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: kube-system
+        podSelector:
+          matchLabels:
+            app.kubernetes.io/name: traefik
+      ports:
+        - protocol: TCP
+          port: 8080

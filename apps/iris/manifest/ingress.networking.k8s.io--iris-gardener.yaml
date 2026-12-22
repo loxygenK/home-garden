@@ -1,0 +1,23 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+  name: iris-gardener
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: admin.iris.a.f4n.dev
+      http:
+        paths:
+          - backend:
+              service:
+                name: iris-gardener
+                port:
+                  number: 80
+            path: /
+            pathType: Prefix
+  tls:
+    - hosts:
+        - admin.iris.a.f4n.dev
+      secretName: iris-gardener-tls
