@@ -15,7 +15,10 @@ spec:
         app: iris-gardener
     spec:
       containers:
-        - image: ghcr.io/pastel-biota/iris-gardener:v1.0.0
+        - env:
+            - name: IRIS_ORIGIN
+              value: https://api.iris.a.f4n.dev
+          image: ghcr.io/pastel-biota/iris-gardener:v1.1.0
           imagePullPolicy: IfNotPresent
           name: iris-gardener
           ports:
